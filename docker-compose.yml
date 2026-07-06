@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: vaishnavi-jewellers-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vaishnavi
+      POSTGRES_PASSWORD: vaishnavi_local_pw
+      POSTGRES_DB: vaishnavi_jewellers
+    ports:
+      - "5432:5432"
+    volumes:
+      - vaishnavi_jewellers_pgdata:/var/lib/postgresql/data
+
+volumes:
+  vaishnavi_jewellers_pgdata:
